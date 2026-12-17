@@ -53,3 +53,5 @@ Thumbs.db
 
 .DS_Store
 Thumbs.db
+/.php-cs-fixer.cache
+/laravel
