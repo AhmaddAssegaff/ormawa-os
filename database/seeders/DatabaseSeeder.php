@@ -21,5 +21,10 @@ class DatabaseSeeder extends Seeder
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
+
+        // Creates the admin/user roles & permissions registration and
+        // route middleware rely on, and promotes the first user above
+        // to admin. Must run via `php artisan migrate --seed` / `db:seed`.
+        $this->call(RolePermissionSeeder::class);
     }
 }

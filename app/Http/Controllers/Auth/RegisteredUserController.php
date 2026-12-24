@@ -8,10 +8,12 @@ use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
+use Spatie\Permission\Models\Role;
 
 class RegisteredUserController extends Controller
 {
@@ -36,13 +38,22 @@ class RegisteredUserController extends Controller
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 
-        $user = User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
-        ]);
+        $user = DB::transaction(function () use ($request) {
+            $user = User::create([
+                'name' => $request->name,
+                'email' => $request->email,
+                'password' => Hash::make($request->password),
+            ]);
 
-        $user->assignRole('user');
+            // RolePermissionSeeder normally creates this role (with its
+            // permissions) during seeding. firstOrCreate keeps registration
+            // from failing with RoleDoesNotExist on a database that was
+            // migrated but never seeded; the transaction ensures a failure
+            // here cannot leave an orphan user behind.
+            $user->assignRole(Role::firstOrCreate(['name' => 'user', 'guard_name' => 'web']));
+
+            return $user;
+        });
 
         event(new Registered($user));
 

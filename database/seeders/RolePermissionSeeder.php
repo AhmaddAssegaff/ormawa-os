@@ -14,13 +14,13 @@ class RolePermissionSeeder extends Seeder
     {
         app()[PermissionRegistrar::class]->forgetCachedPermissions();
 
-        $viewDashboard = Permission::firstOrCreate(['name' => 'view dashboard']);
-        $manageUsers   = Permission::firstOrCreate(['name' => 'manage users']);
+        $viewDashboard = Permission::firstOrCreate(['name' => 'view dashboard', 'guard_name' => 'web']);
+        $manageUsers   = Permission::firstOrCreate(['name' => 'manage users', 'guard_name' => 'web']);
 
-        $adminRole = Role::firstOrCreate(['name' => 'admin']);
+        $adminRole = Role::firstOrCreate(['name' => 'admin', 'guard_name' => 'web']);
         $adminRole->syncPermissions([$viewDashboard, $manageUsers]);
 
-        $userRole = Role::firstOrCreate(['name' => 'user']);
+        $userRole = Role::firstOrCreate(['name' => 'user', 'guard_name' => 'web']);
         $userRole->syncPermissions([$viewDashboard]);
 
         if ($user = User::first()) {

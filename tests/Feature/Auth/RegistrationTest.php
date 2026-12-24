@@ -26,6 +26,7 @@ class RegistrationTest extends TestCase
         ]);
 
         $this->assertAuthenticated();
+        $this->assertTrue(\App\Models\User::where('email', 'test@example.com')->first()->hasRole('user'));
         $response->assertRedirect(route('dashboard', absolute: false));
     }
 }
