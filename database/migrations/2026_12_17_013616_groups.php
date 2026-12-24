@@ -17,7 +17,9 @@ return new class extends Migration
             $table->string('name');
             $table->string('logo_url')->nullable();
             $table->timestamp('created_at')->useCurrent();
+        });
 
+        Schema::table('groups', function (Blueprint $table) {
             $table->foreign('parent_id')
                 ->references('id')
                 ->on('groups')
