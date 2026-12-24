@@ -1,27 +1,18 @@
 <x-guest-layout>
-    <div class="mb-4 text-sm text-gray-600">
-        {{ __('This is a secure area of the application. Please confirm your password before continuing.') }}
-    </div>
-
-    <form method="POST" action="{{ route('password.confirm') }}">
+    <header class="flex flex-col gap-gutter-xs">
+        <h2 class="font-headline text-headline-lg text-light-on-surface">Konfirmasi Kata Sandi</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant">Ini adalah area aman aplikasi. Konfirmasi kata sandi Anda sebelum melanjutkan.</p>
+    </header>
+    <form method="POST" action="{{ route('password.confirm') }}" class="flex flex-col gap-gutter-md">
         @csrf
-
-        <!-- Password -->
-        <div>
-            <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
+        <div class="flex flex-col gap-gutter-xs" x-data="{ show: false }">
+            <x-input-label for="password" value="Kata Sandi" />
+            <div class="relative flex items-center">
+                <x-text-input id="password" class="w-full pr-10" ::type="show ? 'text' : 'password'" name="password" required autocomplete="current-password" />
+                <button type="button" aria-label="Tampilkan kata sandi" @click="show = !show" class="absolute right-gutter-sm p-gutter-xs text-light-on-surface-variant hover:text-light-on-surface"><span class="material-symbols-outlined text-[18px]" x-show="!show">visibility</span><span class="material-symbols-outlined text-[18px]" x-show="show" x-cloak>visibility_off</span></button>
+            </div>
+            <x-input-error :messages="$errors->get('password')" class="mt-1" />
         </div>
-
-        <div class="flex justify-end mt-4">
-            <x-primary-button>
-                {{ __('Confirm') }}
-            </x-primary-button>
-        </div>
+        <x-primary-button class="w-full">Konfirmasi</x-primary-button>
     </form>
 </x-guest-layout>

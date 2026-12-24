@@ -1,3 +1,48 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer components {
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary;
+    }
+    .btn-secondary {
+        @apply inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary;
+    }
+    .btn-danger {
+        @apply inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-error text-light-on-error font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-on-error-container hover:text-light-error focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-error;
+    }
+    .card {
+        @apply rounded-md bg-light-surface-container-lowest border border-light-outline-variant;
+    }
+    .card-interactive {
+        @apply flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low;
+    }
+    .input {
+        @apply w-full px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none;
+    }
+    .select-input {
+        @apply px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none;
+    }
+    .badge-success {
+        @apply inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap;
+    }
+    .badge-warning {
+        @apply inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm whitespace-nowrap;
+    }
+    .badge-neutral {
+        @apply inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-high text-light-on-surface font-label text-label-sm whitespace-nowrap;
+    }
+    .badge-primary {
+        @apply inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container text-light-primary font-label text-label-sm whitespace-nowrap;
+    }
+    .table-head {
+        @apply bg-light-surface-container-low border-b border-light-outline-variant;
+    }
+    .table-th {
+        @apply px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant;
+    }
+    .table-row {
+        @apply hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change;
+    }
+}

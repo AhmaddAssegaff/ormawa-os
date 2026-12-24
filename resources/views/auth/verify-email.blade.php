@@ -1,31 +1,19 @@
 <x-guest-layout>
-    <div class="mb-4 text-sm text-gray-600">
-        {{ __('Thanks for signing up! Before getting started, could you verify your email address by clicking on the link we just emailed to you? If you didn\'t receive the email, we will gladly send you another.') }}
-    </div>
-
+    <header class="flex flex-col gap-gutter-xs">
+        <h2 class="font-headline text-headline-lg text-light-on-surface">Verifikasi Email Anda</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant">Terima kasih telah mendaftar! Sebelum memulai, verifikasi alamat email Anda dengan mengklik tautan yang baru saja kami kirim. Jika Anda tidak menerima email tersebut, kami dengan senang hati mengirimkannya lagi.</p>
+    </header>
     @if (session('status') == 'verification-link-sent')
-        <div class="mb-4 font-medium text-sm text-green-600">
-            {{ __('A new verification link has been sent to the email address you provided during registration.') }}
-        </div>
+        <div class="font-label text-label-md text-success bg-success-container px-gutter-md py-gutter-sm rounded-sm">Tautan verifikasi baru telah dikirim ke alamat email yang Anda daftarkan.</div>
     @endif
-
-    <div class="mt-4 flex items-center justify-between">
+    <div class="flex flex-col gap-gutter-md">
         <form method="POST" action="{{ route('verification.send') }}">
             @csrf
-
-            <div>
-                <x-primary-button>
-                    {{ __('Resend Verification Email') }}
-                </x-primary-button>
-            </div>
+            <x-primary-button class="w-full">Kirim Ulang Email Verifikasi</x-primary-button>
         </form>
-
-        <form method="POST" action="{{ route('logout') }}">
+        <form method="POST" action="{{ route('logout') }}" class="text-center">
             @csrf
-
-            <button type="submit" class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                {{ __('Log Out') }}
-            </button>
+            <button type="submit" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface underline">Keluar</button>
         </form>
     </div>
 </x-guest-layout>
