@@ -17,6 +17,8 @@ class MembershipRole extends Pivot
 
     use HasUuids;
 
+    protected $table = 'membership_roles';
+
     public $timestamps = false;
 
     protected function casts(): array

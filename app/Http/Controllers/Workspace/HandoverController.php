@@ -35,12 +35,11 @@ class HandoverController extends Controller
                         fn ($r) => in_array('handover', $r->permissions ?? [], true) || $r->is_group_admin
                     ));
 
-                return [
-                    'period' => $period,
-                    'ketua_name' => $ketum?->user?->name,
-                    'member_count' => Membership::where('period_id', $period->id)->distinct('user_id')->count('user_id'),
-                    'doc_count' => Attachment::where('period_id', $period->id)->count(),
-                ];
+                $period->setAttribute('ketua_name', $ketum?->user?->name);
+                $period->setAttribute('member_count', Membership::where('period_id', $period->id)->distinct('user_id')->count('user_id'));
+                $period->setAttribute('doc_count', Attachment::where('period_id', $period->id)->count());
+
+                return $period;
             });
 
         return view('workspace.serah-terima', [

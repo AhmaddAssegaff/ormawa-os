@@ -18,6 +18,9 @@ class FunctionalRole extends Model
 
     use HasUuids;
 
+    /** Table has updated_at only (no created_at). */
+    public const CREATED_AT = null;
+
     /** Canonical workspace permission keys. */
     public const PERMISSIONS = [
         'manage_structure',

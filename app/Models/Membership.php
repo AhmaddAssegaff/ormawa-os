@@ -48,7 +48,7 @@ class Membership extends Model
         return $this->belongsToMany(FunctionalRole::class, 'membership_roles')
             ->using(MembershipRole::class)
             ->withPivot('id', 'assigned_at')
-            ->withTimestamps(false);
+            ->withTimestamps(false, false);
     }
 
     /** Roles that apply to this membership's period (null period = legacy, matches all). */

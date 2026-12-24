@@ -28,12 +28,12 @@ class MembershipPolicy
                 ->contains(fn ($m) => $m->group && in_array($m->group->id, $targetGroup->ancestorIds(), true) && $m->hasWorkspacePermission('manage_members'));
     }
 
-    public function update(User $user, Group $organization, Membership $membership): bool
+    public function update(User $user, Membership $membership, Group $organization): bool
     {
         return $this->create($user, $organization, $membership->group);
     }
 
-    public function delete(User $user, Group $organization, Membership $membership): bool
+    public function delete(User $user, Membership $membership, Group $organization): bool
     {
         if ($membership->period && ! $membership->period->isActive()) {
             return false;

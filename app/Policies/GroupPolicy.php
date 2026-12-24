@@ -23,15 +23,15 @@ class GroupPolicy
             && $this->canAdministerOrRoot($user, $organization, $target);
     }
 
-    public function update(User $user, Group $organization, Group $group): bool
+    public function update(User $user, Group $group, Group $organization): bool
     {
         return $this->hasPermissionIn($user, $organization, 'manage_structure')
             && $this->canAdministerOrRoot($user, $organization, $group);
     }
 
-    public function delete(User $user, Group $organization, Group $group): bool
+    public function delete(User $user, Group $group, Group $organization): bool
     {
-        return $this->update($user, $organization, $group);
+        return $this->update($user, $group, $organization);
     }
 
     private function canAdministerOrRoot(User $user, Group $organization, Group $target): bool

@@ -30,7 +30,7 @@
                 @endforeach
             </select><x-input-error :messages="$errors->get('group_id')" />
         </label>
-        <label class="flex flex-col gap-gutter-xs md:col-span-2"><span class="font-label text-label-md text-light-on-surface">Berkas (PDF/dokumen)@if($isEdit) — biarkan kosong jika tidak diganti@endif</span><input type="file" name="file" @if(!$isEdit) required @endif class="input" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,image/*"><x-input-error :messages="$errors->get('file')" /></label>
+        <label class="flex flex-col gap-gutter-xs md:col-span-2"><span class="font-label text-label-md text-light-on-surface">Berkas (PDF/dokumen){{ $isEdit ? ' — biarkan kosong jika tidak diganti' : '' }}</span><input type="file" name="file" @if(!$isEdit) required @endif class="input" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,image/*"><x-input-error :messages="$errors->get('file')" /></label>
     </div>
 
     <fieldset class="flex flex-col gap-gutter-sm p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant">

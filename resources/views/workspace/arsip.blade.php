@@ -59,7 +59,7 @@
                             };
                         @endphp
                         <tr class="table-row">
-                            <td class="px-gutter-md py-gutter-md"><div class="flex flex-col"><span class="font-label text-label-lg text-light-on-surface">{{ $doc->name }}</span><span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">{{ $ext }}@if($sizeStr) · {{ $sizeStr }}@endif@if($doc->created_at) · {{ $doc->created_at->translatedFormat('d M Y') }}@endif</span></div></td>
+                            <td class="px-gutter-md py-gutter-md"><div class="flex flex-col"><span class="font-label text-label-lg text-light-on-surface">{{ $doc->name }}</span><span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">{{ $ext }}{{ $sizeStr ? ' · '.$sizeStr : '' }}{{ $doc->created_at ? ' · '.$doc->created_at->translatedFormat('d M Y') : '' }}</span></div></td>
                             <td class="px-gutter-md py-gutter-md font-mono text-mono-sm text-light-on-surface">{{ $doc->category }}</td>
                             <td class="px-gutter-md py-gutter-md font-body text-body-sm text-light-on-surface-variant">{{ $unit }}</td>
                             <td class="px-gutter-md py-gutter-md whitespace-nowrap">

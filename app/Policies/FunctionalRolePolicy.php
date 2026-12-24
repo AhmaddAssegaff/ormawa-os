@@ -16,12 +16,12 @@ class FunctionalRolePolicy
         return $this->canManage($user, $organization, $group);
     }
 
-    public function update(User $user, Group $organization, FunctionalRole $role): bool
+    public function update(User $user, FunctionalRole $role, Group $organization): bool
     {
         return $this->canManage($user, $organization, $role->group);
     }
 
-    public function delete(User $user, Group $organization, FunctionalRole $role): bool
+    public function delete(User $user, FunctionalRole $role, Group $organization): bool
     {
         return $this->canManage($user, $organization, $role->group);
     }
