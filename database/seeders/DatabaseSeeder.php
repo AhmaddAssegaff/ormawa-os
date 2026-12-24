@@ -26,5 +26,7 @@ class DatabaseSeeder extends Seeder
         // route middleware rely on, and promotes the first user above
         // to admin. Must run via `php artisan migrate --seed` / `db:seed`.
         $this->call(RolePermissionSeeder::class);
+        $this->call(WorkspaceDemoSeeder::class);
+
     }
 }
