@@ -10,7 +10,7 @@
             <x-input-label for="email" value="Email Mahasiswa" />
             <div class="relative flex items-center">
                 <span aria-hidden="true" class="material-symbols-outlined absolute left-gutter-md text-light-on-surface-variant text-[18px] pointer-events-none">mail</span>
-                <x-text-input id="email" class="w-full pl-10" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" placeholder="nim@student.ums.ac.id" />
+                <x-text-input id="email" class="w-full" style="padding-left: 2.75rem;" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" placeholder="nim@student.ums.ac.id" />
             </div>
             <x-input-error :messages="$errors->get('email')" class="mt-1" />
         </div>

@@ -12,7 +12,7 @@
         @endif
         <header class="flex flex-wrap items-center justify-between gap-gutter-md">
             <div class="flex flex-col gap-gutter-xs">
-                <h1 class="font-headline text-headline-lg text-light-on-surface">@if($isAdmin)Arsip Dokumen &amp; Hak Akses@else Arsip Dokumen @endif</h1>
+                <h1 class="font-headline text-headline-lg text-light-on-surface">{{ $isAdmin ? 'Arsip Dokumen & Hak Akses' : 'Arsip Dokumen' }}</h1>
                 <p class="font-body text-body-md text-light-on-surface-variant">@if($isAdmin)Penyimpanan terpusat AD/ART, notulensi, proposal, LPJ, dan RAB dengan kontrol visibilitas per jabatan.@else Dokumen yang dapat Anda baca dan unduh berdasarkan keanggotaan dan akses Umum.@endif</p>
             </div>
             @if($isAdmin)
@@ -65,7 +65,7 @@
                             <td class="px-gutter-md py-gutter-md whitespace-nowrap">
                                 @if($doc->visibility === 'restricted')
                                     <x-access-badge :attachment="$doc" label="Terbatas" />
-                                    @if(isset($doc->permissions) && $doc->permissions->isNotEmpty())<span class="font-mono text-mono-sm text-light-on-surface-variant ms-gutter-xs">({{ $doc->permissions->count() }} izin)</span>@endif
+                                    @if(isset($doc->permissions) && $doc->permissions->isNotEmpty())<span class="font-body text-body-sm text-light-on-surface-variant ms-gutter-xs">({{ $doc->permissions->count() }} izin)</span>@endif
                                 @else
                                     <x-access-badge :attachment="$doc" :label="$badgeLabel" />
                                 @endif

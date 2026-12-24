@@ -50,7 +50,9 @@ class AttachmentController extends Controller
             'periods' => $periods,
             'selectedPeriod' => $selectedPeriod,
             'selectedCategory' => $selectedCategory,
-            'categories' => Attachment::CATEGORIES,
+            'categories' => $request->attributes->get('isWorkspaceAdmin')
+                ? ['Semua', 'AD/ART', 'LPJ', 'RAB', 'Notulensi', 'Proposal']
+                : ['Semua', 'AD/ART', 'Notulensi', 'Pedoman', 'Proposal'],
             'attachments' => $attachments,
         ]);
     }

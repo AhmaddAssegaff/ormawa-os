@@ -78,9 +78,11 @@ class DashboardController extends Controller
                     ->count('user_id')
                 : 0;
 
-            $siblingGroups = $parent
+            $siblingGroups = ($parent
                 ? $parent->children()->get()
-                : $topLevelGroups;
+                : $topLevelGroups)
+                ->reject(fn ($g) => $ownGroup && $g->id === $ownGroup->id)
+                ->values();
 
             // Koordinator Langsung: holder of a head role (Kepala/Ketua/Koordinator) in the parent group.
             if ($parent && $activePeriod) {
