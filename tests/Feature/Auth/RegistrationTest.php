@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Auth;
 
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -26,7 +27,7 @@ class RegistrationTest extends TestCase
         ]);
 
         $this->assertAuthenticated();
-        $this->assertTrue(\App\Models\User::where('email', 'test@example.com')->first()->hasRole('user'));
-        $response->assertRedirect(route('dashboard', absolute: false));
+        $this->assertTrue(User::where('email', 'test@example.com')->first()->hasRole('user'));
+        $response->assertRedirect('/onboarding');
     }
 }

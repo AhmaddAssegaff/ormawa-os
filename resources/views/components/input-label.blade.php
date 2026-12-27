@@ -1,5 +1,2 @@
 @props(['value'])
-
-<label {{ $attributes->merge(['class' => 'block font-medium text-sm text-gray-700']) }}>
-    {{ $value ?? $slot }}
-</label>
+<label {{ $attributes->merge(['class' => 'block font-label text-label-md text-light-on-surface']) }}>{{ $value ?? $slot }}</label>
