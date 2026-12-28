@@ -41,39 +41,44 @@
                             </div>
                             <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant shrink-0" aria-hidden="true">unfold_more</span>
                         </button>
-                        <div x-show="open" x-cloak @click.outside="open = false" role="listbox" aria-label="Pilih organisasi mahasiswa" class="flex flex-col gap-gutter-xs absolute left-0 top-[52px] w-64 z-30 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-gutter-xs">
-                            <div class="px-gutter-sm pt-gutter-xs pb-gutter-xs border-b border-light-outline-variant flex items-center justify-between">
-                                <span class="font-label text-label-sm text-light-on-surface-variant">Organisasi Anda ({{ isset($organizations) && $organizations ? $organizations->count() : 0 }})</span>
-                                <span class="font-mono text-mono-sm text-light-on-surface-variant">ORMAWAOS</span>
+                        <div x-show="open" x-cloak @click.outside="open = false" role="listbox" aria-label="Pilih organisasi mahasiswa" class="flex flex-col gap-gutter-xs absolute inset-x-0 top-[52px] z-30 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-gutter-xs">
+                            <div class="px-gutter-sm py-gutter-xs border-b border-light-outline-variant flex items-center justify-between gap-2">
+                                <span class="font-label text-label-sm text-light-on-surface-variant truncate">Organisasi ({{ isset($organizations) && $organizations ? $organizations->count() : 0 }})</span>
+                                <span class="font-mono text-mono-sm text-light-on-surface-variant shrink-0">ORMAWAOS</span>
                             </div>
-                            @forelse(($organizations ?? collect()) as $orgItem)
-                                <a href="{{ route('workspace.dashboard', $orgItem) }}" role="option" class="w-full flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded {{ $org && $org->id === $orgItem->id ? 'bg-light-surface-container' : 'hover:bg-light-surface-container-low' }} transition-colors duration-state-change ease-state-change">
-                                    <div class="flex items-center gap-gutter-sm min-w-0">
-                                        <div class="w-7 h-7 shrink-0 rounded bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-sm">{{ collect(explode(' ', $orgItem->abbreviation ?? $orgItem->name ?? ''))->filter()->take(2)->map(fn ($w) => strtoupper(substr($w, 0, 1)))->implode('') ?: '+' }}</div>
-                                        <div class="flex flex-col min-w-0">
-                                            <span class="font-label text-label-lg text-light-on-surface truncate">{{ $orgItem->abbreviation ?? $orgItem->name }}</span>
-                                            <span class="font-body text-body-sm text-light-on-surface-variant truncate">{{ $orgItem->name }}</span>
+                            <div class="flex flex-col gap-gutter-xs max-h-72 overflow-y-auto">
+                                @forelse(($organizations ?? collect()) as $orgItem)
+                                    <a href="{{ route('workspace.dashboard', $orgItem) }}" role="option" class="w-full flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded {{ $org && $org->id === $orgItem->id ? 'bg-light-surface-container' : 'hover:bg-light-surface-container-low' }} transition-colors duration-state-change ease-state-change">
+                                        <div class="flex items-center gap-gutter-sm min-w-0">
+                                            <div class="w-7 h-7 shrink-0 rounded bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-sm">{{ collect(explode(' ', $orgItem->abbreviation ?? $orgItem->name ?? ''))->filter()->take(2)->map(fn ($w) => strtoupper(substr($w, 0, 1)))->implode('') ?: '+' }}</div>
+                                            <div class="flex flex-col min-w-0">
+                                                <span class="font-label text-label-lg text-light-on-surface truncate">{{ $orgItem->abbreviation ?? $orgItem->name }}</span>
+                                                <span class="font-body text-body-sm text-light-on-surface-variant truncate">{{ $orgItem->name }}</span>
+                                            </div>
                                         </div>
+                                        @if($org && $org->id === $orgItem->id)<span class="material-symbols-outlined text-[18px] text-light-primary shrink-0" aria-hidden="true">check</span>@endif
+                                    </a>
+                                @empty
+                                    <div class="px-gutter-sm py-gutter-md flex flex-col gap-gutter-xs text-center">
+                                        <span class="font-label text-label-md text-light-on-surface">Belum ada keanggotaan</span>
+                                        <span class="font-body text-body-sm text-light-on-surface-variant">Buat workspace baru atau gabung dengan kode undangan pengurus.</span>
                                     </div>
-                                    @if($org && $org->id === $orgItem->id)<span class="material-symbols-outlined text-[18px] text-light-primary shrink-0" aria-hidden="true">check</span>@endif
-                                </a>
-                            @empty
-                                <div class="px-gutter-sm py-gutter-md flex flex-col gap-gutter-xs text-center">
-                                    <span class="font-label text-label-md text-light-on-surface">Belum ada keanggotaan</span>
-                                    <span class="font-body text-body-sm text-light-on-surface-variant">Buat workspace baru atau gabung dengan kode undangan pengurus.</span>
-                                </div>
-                            @endforelse
+                                @endforelse
+                            </div>
                             <div class="pt-gutter-xs mt-gutter-xs border-t border-light-outline-variant">
                                 <a href="{{ route('onboarding') }}" class="w-full flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
                                     <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
-                                    <span>Gabung / Buat Ormawa</span>
+                                    <span class="truncate">Gabung / Buat Ormawa</span>
                                 </a>
                             </div>
                         </div>
                         @if($org && ($activePeriod ?? null))
-                            <span role="status" class="inline-flex items-center gap-gutter-xs self-start px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm tabular-nums"><span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span><span>● Periode Aktif {{ $activePeriod->name }}</span></span>
+                            <span role="status" class="inline-flex items-center gap-gutter-xs self-start px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm tabular-nums"><span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span><span>Periode Aktif {{ $activePeriod->name }}</span></span>
                         @elseif(!$org)
-                            <span role="status" class="inline-flex items-center gap-gutter-xs self-start px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-light-on-surface-variant" aria-hidden="true"></span><span>● Belum Terhubung Ormawa</span></span>
+                            <div class="flex flex-col gap-gutter-xs">
+                                <span role="status" class="inline-flex items-center gap-gutter-xs self-start px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-light-on-surface-variant" aria-hidden="true"></span><span>Belum Terhubung Ormawa</span></span>
+                                <a href="{{ route('onboarding') }}" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-light-primary font-label text-label-md hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">add_circle</span><span>Gabung / Buat Ormawa</span></a>
+                            </div>
                         @endif
                     </div>
                     <nav aria-label="Navigasi utama" class="flex flex-col gap-gutter-xs">
@@ -105,10 +110,16 @@
                             <span class="font-body text-body-sm text-light-on-surface-variant truncate">{{ $currentRoleLabel ?? 'Belum ada organisasi' }}</span>
                         </div>
                     </div>
-                    <a href="{{ route('profile.edit') }}" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant font-label text-label-md hover:bg-light-surface-container-low hover:text-light-on-surface"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">person</span><span>Profil</span></a>
-                    <form method="POST" action="{{ route('logout') }}">
+                    <a href="{{ route('profile.edit') }}" class="flex w-full items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low hover:text-light-on-surface">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">person</span>
+                        <span>Profil</span>
+                    </a>
+                    <form method="POST" action="{{ route('logout') }}" class="w-full">
                         @csrf
-                        <button type="submit" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant font-label text-label-md hover:bg-light-surface-container-low hover:text-light-on-surface"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span><span>Keluar</span></button>
+                        <button type="submit" class="flex w-full items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low hover:text-light-on-surface">
+                            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+                            <span>Keluar</span>
+                        </button>
                     </form>
                 </div>
             </aside>
