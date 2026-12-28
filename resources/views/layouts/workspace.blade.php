@@ -110,10 +110,16 @@
                             <span class="font-body text-body-sm text-light-on-surface-variant truncate">{{ $currentRoleLabel ?? 'Belum ada organisasi' }}</span>
                         </div>
                     </div>
-                    <a href="{{ route('profile.edit') }}" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant font-label text-label-md hover:bg-light-surface-container-low hover:text-light-on-surface"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">person</span><span>Profil</span></a>
-                    <form method="POST" action="{{ route('logout') }}">
+                    <a href="{{ route('profile.edit') }}" class="flex w-full items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low hover:text-light-on-surface">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">person</span>
+                        <span>Profil</span>
+                    </a>
+                    <form method="POST" action="{{ route('logout') }}" class="w-full">
                         @csrf
-                        <button type="submit" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant font-label text-label-md hover:bg-light-surface-container-low hover:text-light-on-surface"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span><span>Keluar</span></button>
+                        <button type="submit" class="flex w-full items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low hover:text-light-on-surface">
+                            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+                            <span>Keluar</span>
+                        </button>
                     </form>
                 </div>
             </aside>
